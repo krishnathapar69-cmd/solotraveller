@@ -11,36 +11,22 @@
 body{
 margin:0;
 font-family:'Poppins',sans-serif;
-background:radial-gradient(circle at bottom,#1e1e3f,#0f0f1f);
+background:linear-gradient(180deg,#111,#1e1e3f);
 color:white;
-overflow:hidden;
 text-align:center;
 }
 
-/* Glow */
-body::after{
-content:"";
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-pointer-events:none;
-box-shadow:inset 0 0 120px rgba(255,105,180,0.3);
-}
-
 /* Sections */
-.section{
-display:none;
-position:absolute;
-width:100%;
-height:100%;
-overflow-y:auto;
-padding:20px;
-box-sizing:border-box;
+section{
+padding:60px 20px;
 }
 
-#passwordScreen{display:block;margin-top:35vh;}
+/* Intro */
+.signature{
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+margin-top:100px;
+}
 
 /* Buttons */
 button{
@@ -50,29 +36,16 @@ border-radius:20px;
 background:white;
 color:#ff4d6d;
 font-weight:600;
-margin-top:15px;
+margin-top:20px;
 }
 
-input{
-padding:10px;
-border-radius:20px;
-border:none;
-margin-top:10px;
-}
-
-/* Intro */
-.signature{
-font-family:'Great Vibes',cursive;
-font-size:3rem;
-margin-top:40vh;
-}
-
-/* Collage */
+/* Photo Grid */
 .collage{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:12px;
-margin-top:20px;
+max-width:600px;
+margin:30px auto;
 }
 
 .collage img{
@@ -86,21 +59,20 @@ box-shadow:0 0 15px rgba(255,105,180,0.6);
 grid-column:1 / span 2;
 }
 
-/* Final message */
-#finalMessage{
-opacity:0;
-transition:2s;
-margin-top:20px;
-}
-
 /* Timeline */
-.timeline-item{
+.timeline p{
 margin:15px 0;
 }
 
-/* Hidden page */
-#hiddenPage{
-background:black;
+/* Hidden */
+.hidden{
+display:none;
+}
+
+/* Candle */
+#candleStatus{
+font-size:30px;
+margin-top:20px;
 }
 
 /* Hearts */
@@ -112,42 +84,24 @@ animation:floatUp 1s forwards;
 @keyframes floatUp{
 to{transform:translateY(-30px);opacity:0;}
 }
-
-/* Fireworks */
-canvas{
-position:fixed;
-top:0;
-left:0;
-pointer-events:none;
-}
 </style>
 </head>
 <body>
 
-<!-- PASSWORD -->
-<div id="passwordScreen" class="section">
+<section id="passwordSection">
 <h2>Only For Dia ❤️</h2>
 <input type="password" id="passInput">
 <br>
-<button onclick="checkPass()">Unlock</button>
-</div>
+<button onclick="unlock()">Unlock</button>
+</section>
 
-<!-- INTRO -->
-<div id="intro" class="section">
+<section id="mainContent" class="hidden">
+
 <div class="signature">Dia ✨</div>
-</div>
 
-<!-- LANDING -->
-<div id="landing" class="section">
-<h2>I Have Something For You 🎁</h2>
-<button onclick="openGift()">Open Gift</button>
-</div>
+<h2>Happy 20th Birthday ❤️</h2>
 
-<!-- MAIN SURPRISE -->
-<div id="surprise" class="section">
-<canvas id="fireworks"></canvas>
-
-<h2>Happy 20th Birthday Dia ❤️</h2>
+<button onclick="playMusic()">Play Music 🎵</button>
 
 <div class="collage">
 <img src="photo4.jpg">
@@ -157,87 +111,61 @@ pointer-events:none;
 <img src="photo3.jpg">
 </div>
 
-<div id="finalMessage">
+<p id="message">
 You are magic. You are loved.  
 And 20 looks beautiful on you. ✨
+</p>
+
+<hr style="margin:50px 0;border:1px solid rgba(255,255,255,0.2);">
+
+<h3>Our Journey ✨</h3>
+<div class="timeline">
+<p>🌸 The first conversation</p>
+<p>🌙 Late night talks</p>
+<p>💌 The day I realised you matter</p>
+<p>🎂 Your 20th solo trip</p>
 </div>
 
-<button onclick="showTimeline()">Our Journey →</button>
-<button onclick="showCandle()">Blow Candle 🎂</button>
-</div>
-
-<!-- TIMELINE -->
-<div id="timelineSection" class="section">
-<h2>Our Memories ✨</h2>
-<div class="timeline-item">🌸 The first conversation</div>
-<div class="timeline-item">🌙 Late night talks</div>
-<div class="timeline-item">💌 The day I realised you matter</div>
-<div class="timeline-item">🎂 Your 20th solo trip</div>
 <button onclick="showHidden()">Open When You Feel Low 💖</button>
-</div>
 
-<!-- HIDDEN PAGE -->
-<div id="hiddenPage" class="section">
-<h2>If You Ever Feel Low…</h2>
-<p>
+<div id="hiddenMessage" class="hidden">
+<p style="margin-top:20px;">
 No matter where you are, you are deeply loved and stronger than you think. ❤️
 </p>
 </div>
 
-<!-- CANDLE -->
-<div id="candleSection" class="section">
-<h2>Make A Wish 🎂</h2>
-<p>Blow into your mic</p>
-<p id="candleStatus">🔥</p>
-</div>
+<hr style="margin:50px 0;border:1px solid rgba(255,255,255,0.2);">
+
+<h3>Make A Wish 🎂</h3>
+<button onclick="startMic()">Blow Candle</button>
+<div id="candleStatus">🔥</div>
+
+</section>
 
 <audio id="music" src="music.mp3" loop></audio>
 
 <script>
 
-/* Section switch */
-function show(id){
-var sections=document.getElementsByClassName("section");
-for(var i=0;i<sections.length;i++){
-sections[i].style.display="none";
-}
-document.getElementById(id).style.display="block";
-}
-
-/* Password */
-function checkPass(){
+/* Unlock */
+function unlock(){
 if(document.getElementById("passInput").value==="ro mat"){
-show("intro");
-setTimeout(function(){
-show("landing");
-},2000);
+document.getElementById("passwordSection").style.display="none";
+document.getElementById("mainContent").classList.remove("hidden");
 }
 }
 
-/* Open gift */
-function openGift(){
-show("surprise");
+/* Music */
+function playMusic(){
 document.getElementById("music").play();
-startFireworks();
-setTimeout(function(){
-document.getElementById("finalMessage").style.opacity=1;
-},6000);
 }
 
-/* Timeline */
-function showTimeline(){
-show("timelineSection");
-}
-
-/* Hidden */
+/* Hidden page */
 function showHidden(){
-show("hiddenPage");
+document.getElementById("hiddenMessage").classList.remove("hidden");
 }
 
-/* Candle */
-function showCandle(){
-show("candleSection");
-
+/* Mic candle */
+function startMic(){
 if(navigator.mediaDevices){
 navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
 var audioCtx=new AudioContext();
@@ -253,28 +181,8 @@ if(volume>70){
 document.getElementById("candleStatus").innerText="✨ Wish Granted ✨";
 }
 },500);
-}).catch(function(){});
+});
 }
-}
-
-/* Fireworks */
-function startFireworks(){
-var canvas=document.getElementById("fireworks");
-var ctx=canvas.getContext("2d");
-canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
-
-function explode(){
-var x=Math.random()*canvas.width;
-var y=Math.random()*canvas.height/2;
-for(var i=0;i<20;i++){
-ctx.beginPath();
-ctx.arc(x+Math.random()*40-20,y+Math.random()*40-20,2,0,2*Math.PI);
-ctx.fillStyle="white";
-ctx.fill();
-}
-}
-setInterval(explode,1500);
 }
 
 /* Hearts */
@@ -293,10 +201,9 @@ var tapCount=0;
 document.addEventListener("click",function(){
 tapCount++;
 if(tapCount===7){
-alert("You found the secret 💖");
+alert("Secret Found 💖");
 }
 });
-
 </script>
 
 </body>
